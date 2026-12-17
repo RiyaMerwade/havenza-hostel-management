@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Vercel deployment output
+.vercel
+
+# OS and logs
+.DS_Store
+Thumbs.db
+*.log
