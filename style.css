@@ -1,0 +1,765 @@
+
+/* =========================================
+   HAVENZA - SMART HOSTEL MANAGEMENT SYSTEM
+   Complete responsive stylesheet
+   ========================================= */
+
+/* DESIGN COLORS */
+:root {
+    --deep: #0c3b3a;
+    --teal: #12877a;
+    --teal-dark: #0e6e63;
+    --mint: #ddf3ee;
+    --amber: #f4a62a;
+    --paper: #f3f6f4;
+    --text: #1b2b2a;
+    --muted: #5f7371;
+    --line: #dde6e3;
+    --danger: #c8402f;
+    --ok: #16a34a;
+
+    --font-head: "Bricolage Grotesque", "DM Sans", Arial, sans-serif;
+    --font-body: "DM Sans", Arial, sans-serif;
+}
+
+/* =========================================
+   GENERAL STYLING
+   ========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-body);
+    background-color: var(--paper);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+main {
+    width: 92%;
+    max-width: 1200px;
+    margin: 28px auto 48px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+:focus-visible {
+    outline: 3px solid var(--amber);
+    outline-offset: 2px;
+}
+
+a {
+    color: var(--teal-dark);
+}
+
+/* =========================================
+   HEADER
+   ========================================= */
+
+#plate {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        120deg,
+        var(--deep) 0%,
+        #0f5a55 60%,
+        var(--teal) 100%
+    );
+    color: white;
+    padding: 24px 30px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+#plate::after {
+    content: "";
+    position: absolute;
+    right: -70px;
+    top: -90px;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(244, 166, 42, 0.35),
+        transparent 70%
+    );
+    pointer-events: none;
+}
+
+.brand,
+.who {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.logo {
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    display: grid;
+    place-items: center;
+}
+
+#plate h1 {
+    margin: 0;
+    font-family: var(--font-head);
+    font-size: 30px;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+}
+
+#plate h5 {
+    margin: 4px 0 0;
+    font-size: 13px;
+    font-weight: 500;
+    color: #bfe6df;
+}
+
+#plateInfo {
+    margin: 0;
+    color: #ddf3ee;
+    font-size: 14px;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--amber);
+    color: var(--deep);
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    flex: none;
+}
+
+/* =========================================
+   NAVIGATION
+   ========================================= */
+
+#nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+#nav button {
+    padding: 10px 17px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: white;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#nav button:hover {
+    border-color: var(--teal);
+    color: var(--teal-dark);
+}
+
+#nav button.active {
+    background: var(--deep);
+    border-color: var(--deep);
+    color: white;
+}
+
+/* =========================================
+   MAIN MODULE VIEW
+   ========================================= */
+
+#view {
+    background: white;
+    padding: 28px;
+    border-radius: 20px;
+    min-height: 300px;
+    border: 1px solid var(--line);
+    box-shadow: 0 6px 24px rgba(12, 59, 58, 0.06);
+    overflow-x: auto;
+}
+
+#view h2 {
+    margin-top: 0;
+    font-family: var(--font-head);
+    font-size: 26px;
+    color: var(--deep);
+}
+
+.auth {
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+.error {
+    color: var(--danger);
+    min-height: 20px;
+}
+
+.big {
+    font-size: 28px !important;
+    display: block;
+    margin-top: 4px;
+}
+
+body.logged-out #view {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+body.logged-out .auth {
+    background: white;
+    padding: 28px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: 0 6px 24px rgba(12, 59, 58, 0.08);
+}
+
+/* =========================================
+   HOME DASHBOARD
+   ========================================= */
+
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    background: var(--mint);
+    border-radius: 18px;
+    padding: 26px 28px;
+    margin-bottom: 22px;
+}
+
+.hero .date {
+    margin: 0 0 4px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+#view .hero h2 {
+    margin: 0 0 8px;
+    font-size: 30px;
+}
+
+.hero .summary {
+    margin: 0;
+    max-width: 46ch;
+    font-size: 16px;
+}
+
+/* Occupancy circle */
+
+.ring {
+    --p: 0;
+    flex: none;
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    background: conic-gradient(
+        var(--teal) calc(var(--p) * 1%),
+        white 0
+    );
+    display: grid;
+    place-items: center;
+}
+
+.ring > div {
+    width: 102px;
+    height: 102px;
+    border-radius: 50%;
+    background: var(--mint);
+    display: grid;
+    place-content: center;
+    text-align: center;
+}
+
+.ring b {
+    font-family: var(--font-head);
+    font-size: 26px;
+    line-height: 1;
+}
+
+.ring span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.section-title {
+    margin: 0 0 12px;
+    font-family: var(--font-head);
+    font-size: 18px;
+    color: var(--deep);
+}
+
+/* Dashboard statistics */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.stat {
+    --c: var(--teal);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: white;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.stat:hover {
+    border-color: var(--c);
+}
+
+.stat .ico {
+    flex: none;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--c) 14%, white);
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+}
+
+.stat .num {
+    display: block;
+    font-family: var(--font-head);
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.stat .lbl {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* Dashboard module tiles */
+
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px;
+}
+
+.tile {
+    display: block;
+    width: 100%;
+    padding: 18px;
+    border: 1px solid transparent;
+    border-radius: 16px;
+    background: var(--paper);
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.tile:hover {
+    transform: translateY(-2px);
+    background: white;
+    border-color: var(--teal);
+}
+
+.tile .t-ico {
+    font-size: 24px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.tile b {
+    display: block;
+    font-size: 16px;
+}
+
+.tile span.t-desc {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* Loading animation */
+
+.skel {
+    height: 84px;
+    border-radius: 16px;
+    background: linear-gradient(
+        90deg,
+        #eef3f1,
+        #f8fbfa,
+        #eef3f1
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+}
+
+.skel-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+    margin-top: 22px;
+}
+
+@keyframes shimmer {
+    from {
+        background-position: 200% 0;
+    }
+    to {
+        background-position: -200% 0;
+    }
+}
+
+/* =========================================
+   COMMON MODULE CARDS
+   Used by all eight modules
+   ========================================= */
+
+.card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 18px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+
+.card b {
+    font-size: 18px;
+}
+
+.card p {
+    line-height: 1.6;
+}
+
+.pinned {
+    border-left: 5px solid var(--amber);
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+/* =========================================
+   BUTTONS
+   ========================================= */
+
+.btn {
+    display: inline-block;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 10px;
+    background: var(--teal);
+    color: white;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn:hover {
+    background: var(--teal-dark);
+}
+
+.btn.small {
+    padding: 6px 12px;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.btn.red {
+    background: var(--danger);
+}
+
+.btn.red:hover {
+    background: #a3321f;
+}
+
+.btn.green {
+    background: var(--ok);
+}
+
+.btn.green:hover {
+    background: #15803d;
+}
+
+#plate .btn {
+    background: var(--amber);
+    color: var(--deep);
+    font-weight: 700;
+}
+
+#plate .btn:hover {
+    background: #ffb946;
+}
+
+/* =========================================
+   INPUT FIELDS AND FORMS
+   ========================================= */
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 11px;
+    margin-top: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #c9d6d3;
+    border-radius: 10px;
+    background: white;
+    font-size: 14px;
+    font-family: var(--font-body);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(18, 135, 122, 0.15);
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.mut {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* =========================================
+   STATUS CHIPS
+   Complaints, fees, leave, rooms,
+   attendance and lost & found
+   ========================================= */
+
+.chip {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 20px;
+    background: var(--mint);
+    color: var(--teal-dark);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.chip.pending,
+.chip.unpaid,
+.chip.open,
+.chip.absent,
+.chip.lost,
+.chip.full {
+    background: #fde4e0;
+    color: #a3321f;
+}
+
+.chip.inprogress,
+.chip.acknowledged {
+    background: #fef0cf;
+    color: #8a5a06;
+}
+
+.chip.resolved,
+.chip.approved,
+.chip.paid,
+.chip.present,
+.chip.claimed,
+.chip.found,
+.chip.available {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.chip.rejected {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+/* =========================================
+   GRID LAYOUT
+   ========================================= */
+
+.g2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+/* =========================================
+   PROGRESS BARS
+   ========================================= */
+
+.bar {
+    height: 10px;
+    background: #e3ece9;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.bar div {
+    height: 100%;
+    background: var(--teal);
+}
+
+/* =========================================
+   TABLES
+   Attendance, fees, rooms and other modules
+   ========================================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th,
+td {
+    padding: 12px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+}
+
+th {
+    background: var(--mint);
+    color: var(--deep);
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 768px) {
+    main {
+        width: 95%;
+        margin: 15px auto;
+    }
+
+    #plate {
+        padding: 20px;
+    }
+
+    #plate h1 {
+        font-size: 24px;
+    }
+
+    #nav {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+    }
+
+    #nav button {
+        flex: none;
+        white-space: nowrap;
+    }
+
+    #view {
+        padding: 16px;
+    }
+
+    .hero {
+        padding: 20px;
+    }
+
+    .g2 {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    th,
+    td {
+        padding: 8px;
+    }
+}
+
+@media (max-width: 400px) {
+    #plate h1 {
+        font-size: 21px;
+    }
+
+    .hero {
+        padding: 16px;
+    }
+
+    .ring {
+        width: 110px;
+        height: 110px;
+    }
+
+    .ring > div {
+        width: 86px;
+        height: 86px;
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .skel {
+        animation: none;
+    }
+
+    .tile,
+    .btn,
+    #nav button {
+        transition: none;
+    }
+}

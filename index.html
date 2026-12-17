@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Havenza</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main>
+
+        <!-- Dashboard Header -->
+        <div id="plate">
+            <div>
+                <h1> Havenza </h1>
+                <h5> Your Stay, Our Responsibility</h5>
+                <span id="plateAvatar" class="avatar" hidden></span>
+                <p id="plateInfo">Please login</p>
+            </div>
+            <button class="btn" id="logoutBtn" onclick="logout()" hidden>Logout</button>
+        </div>
+
+        <!-- Navigation (shown after login) -->
+        <!-- Navigation (shown after login) -->
+<nav id="nav" hidden>
+    <button data-go="home" onclick="showHome()">Home</button>
+
+    <button data-go="complaints" onclick="openComplaints()">Complaints</button>
+
+    <button data-go="attendance" onclick="openAttendance()">Attendance</button>
+
+    <button data-go="leave" onclick="openLeave()">Leave</button>
+
+    <button data-go="fees" onclick="openFees()">Fees</button>
+
+    <button data-go="mess" onclick="openMess()">Mess</button>
+
+    <button data-go="rooms" onclick="openRooms()">Rooms</button>
+
+    <button data-go="notices" onclick="openNotices()">Notices</button>
+
+    <button data-go="lostfound" onclick="openLostFound()">Lost &amp; Found</button>
+</nav>
+
+        <!-- Module Content -->
+        <section id="view"></section>
+
+    </main>
+
+    <script src="modules/complaints.js"></script>
+    <script src="modules/attendance.js"></script>
+    <script src="modules/leave.js"></script>
+    <script src="modules/fees.js"></script>
+    <script src="modules/mess.js"></script>
+    <script src="modules/rooms.js"></script>
+    <script src="modules/notices.js"></script>
+    <script src="modules/lostFound.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
