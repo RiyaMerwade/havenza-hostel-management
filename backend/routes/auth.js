@@ -6,6 +6,21 @@ const db = require("../db");
 
 const router = express.Router();
 
+const STUDENT_EMAIL_REGEX = /^[^\s@]+@kletech\.ac\.in$/i;
+const WARDEN_EMAIL_REGEX = /^[^\s@]+@warden\.hostel\.com$/i;
+
+function resolveEmailRole(email) {
+    if (WARDEN_EMAIL_REGEX.test(email)) {
+        return "warden";
+    }
+
+    if (STUDENT_EMAIL_REGEX.test(email)) {
+        return "student";
+    }
+
+    return null;
+}
+
 // REGISTER
 router.post("/register", async (req, res) => {
     try {
@@ -21,10 +36,15 @@ router.post("/register", async (req, res) => {
             });
         }
 
-        const normalizedEmail = email.trim().toLowerCase();
-        const role = normalizedEmail.endsWith("@warden.hostel.com")
-            ? "warden"
-            : "student";
+        const normalizedEmail = String(email).trim().toLowerCase();
+        const role = resolveEmailRole(normalizedEmail);
+
+        if (!role) {
+            return res.status(400).json({
+                success: false,
+                message: "Registration is restricted to @kletech.ac.in student emails or @warden.hostel.com warden emails."
+            });
+        }
 
         let studentUSN = null;
         let studentBranch = null;
@@ -126,12 +146,21 @@ router.post("/login", async (req, res) => {
             });
         }
 
+        const normalizedEmail = String(email).trim().toLowerCase();
+
         const [users] = await db.query(
             "SELECT * FROM users WHERE email = ?",
-            [email.trim().toLowerCase()]
+            [normalizedEmail]
         );
 
         if (users.length === 0) {
+            if (!resolveEmailRole(normalizedEmail)) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Only @kletech.ac.in student emails or @warden.hostel.com warden emails are allowed."
+                });
+            }
+
             return res.status(401).json({
                 success: false,
                 message: "Invalid email or password."
@@ -139,6 +168,13 @@ router.post("/login", async (req, res) => {
         }
 
         const user = users[0];
+
+        if (user.role === "student" && !STUDENT_EMAIL_REGEX.test(normalizedEmail)) {
+            return res.status(403).json({
+                success: false,
+                message: "Students must login with an @kletech.ac.in email address."
+            });
+        }
 
         const validPassword = await bcrypt.compare(
             password,

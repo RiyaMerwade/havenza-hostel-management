@@ -14,6 +14,23 @@ let currentRole = "";
 
 const API_BASE_URL = "http://localhost:5000";
 
+const STUDENT_EMAIL_REGEX = /^[^\s@]+@kletech\.ac\.in$/i;
+const WARDEN_EMAIL_REGEX = /^[^\s@]+@warden\.hostel\.com$/i;
+
+function getEmailRole(email) {
+    const normalizedEmail = String(email || "").trim().toLowerCase();
+
+    if (WARDEN_EMAIL_REGEX.test(normalizedEmail)) {
+        return "warden";
+    }
+
+    if (STUDENT_EMAIL_REGEX.test(normalizedEmail)) {
+        return "student";
+    }
+
+    return null;
+}
+
 const view = document.getElementById("view");
 
 function load(key) {
@@ -144,7 +161,7 @@ function showRegister() {
             <input type="email" id="rEmail" oninput="toggleFields()">
 
             <small class="mut">
-                Warden emails end with @warden.hostel.com
+                Students: use @kletech.ac.in | Wardens: use @warden.hostel.com
             </small>
 
             <p id="roleHint" class="mut"></p>
@@ -229,19 +246,25 @@ function toggleFields() {
         .value.trim()
         .toLowerCase();
 
-    const isWarden = email.endsWith("@warden.hostel.com");
-    const hasEmail = email.includes("@");
+    const role = getEmailRole(email);
+    const isStudent = role === "student";
+    const isWarden = role === "warden";
 
-    document.getElementById("studentFields").hidden =
-        !hasEmail || isWarden;
+    document.getElementById("studentFields").hidden = !isStudent;
+    document.getElementById("wardenFields").hidden = !isWarden;
 
-    document.getElementById("wardenFields").hidden =
-        !hasEmail || !isWarden;
+    const roleHint = document.getElementById("roleHint");
 
-    document.getElementById("roleHint").textContent =
-        hasEmail
-            ? "Registering as: " + (isWarden ? "Warden" : "Student")
-            : "";
+    if (isStudent) {
+        roleHint.textContent = "Registering as: Student";
+    } else if (isWarden) {
+        roleHint.textContent = "Registering as: Warden";
+    } else if (email.includes("@")) {
+        roleHint.textContent =
+            "Students must use @kletech.ac.in (wardens use @warden.hostel.com).";
+    } else {
+        roleHint.textContent = "";
+    }
 }
 
 
@@ -276,6 +299,14 @@ async function register() {
         return;
     }
 
+    const role = getEmailRole(email);
+
+    if (!role) {
+        msg.textContent =
+            "Only @kletech.ac.in student emails or @warden.hostel.com warden emails are allowed.";
+        return;
+    }
+
     if (!/^[6-9][0-9]{9}$/.test(phone)) {
         msg.textContent = "Enter a valid 10-digit phone number.";
         return;
@@ -290,10 +321,6 @@ async function register() {
         msg.textContent = "Passwords do not match.";
         return;
     }
-
-    const role = email.endsWith("@warden.hostel.com")
-        ? "warden"
-        : "student";
 
     let extra = {};
 
@@ -410,6 +437,12 @@ async function login() {
 
     if (!email || !pass) {
         msg.textContent = "Enter email and password.";
+        return;
+    }
+
+    if (!getEmailRole(email)) {
+        msg.textContent =
+            "Only @kletech.ac.in student emails or @warden.hostel.com warden emails are allowed.";
         return;
     }
 
