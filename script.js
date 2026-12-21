@@ -15,7 +15,7 @@ let currentRole = "";
 //const API_BASE_URL = "http://localhost:5000";
 const API_BASE_URL = window.location.hostname === "localhost"
     ? "http://localhost:5000"
-    : "https://YOUR-RENDER-BACKEND.onrender.com";
+    : "";
 
 const STUDENT_EMAIL_REGEX = /^[^\s@]+@kletech\.ac\.in$/i;
 const WARDEN_EMAIL_REGEX = /^[^\s@]+@warden\.hostel\.com$/i;
