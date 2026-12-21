@@ -160,9 +160,6 @@ function showRegister() {
             <label>Email</label>
             <input type="email" id="rEmail" oninput="toggleFields()">
 
-            <small class="mut">
-                Students: use @kletech.ac.in | Wardens: use @warden.hostel.com
-            </small>
 
             <p id="roleHint" class="mut"></p>
 
@@ -259,15 +256,10 @@ function toggleFields() {
         roleHint.textContent = "Registering as: Student";
     } else if (isWarden) {
         roleHint.textContent = "Registering as: Warden";
-    } else if (email.includes("@")) {
-        roleHint.textContent =
-            "Students must use @kletech.ac.in (wardens use @warden.hostel.com).";
     } else {
         roleHint.textContent = "";
     }
 }
-
-
 // ============================================
 // 6. REGISTER USING BACKEND API
 // ============================================

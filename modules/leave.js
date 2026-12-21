@@ -173,6 +173,34 @@ async function decideLeave(id, status) {
     }
 }
 
+// Format leave date as DD-MM-YYYY (Indian timezone)
+function formatLeaveDate(value) {
+
+    if (!value) return "";
+
+    const raw = String(value);
+
+    // Handle dates returned as YYYY-MM-DD
+    const dateOnly = raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+
+    if (dateOnly) {
+        return `${dateOnly[3]}-${dateOnly[2]}-${dateOnly[1]}`;
+    }
+
+    // Handle UTC timestamps returned by MySQL
+    const date = new Date(raw);
+
+    if (Number.isNaN(date.getTime())) {
+        return raw;
+    }
+
+    return new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Kolkata",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric"
+    }).format(date).replace(/\//g, "-");
+}
 
 // Display leave applications
 async function displayLeaves() {
@@ -203,7 +231,7 @@ async function displayLeaves() {
                             ${currentRole === "warden"
                                 ? safe(leave.name) + ": "
                                 : ""}
-                            ${safe(leave.from)} to ${safe(leave.to)}
+                            ${safe(formatLeaveDate(leave.from))} to ${safe(formatLeaveDate(leave.to))}
                         </b>
 
                         <p>${safe(leave.reason)}</p>
