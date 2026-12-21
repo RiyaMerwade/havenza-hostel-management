@@ -1,7 +1,21 @@
-
 // ===== Leave Module - MySQL Connected =====
 
+// Get today's date in local YYYY-MM-DD format
+function getTodayDateLocal() {
+    const today = new Date();
+
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+
+
+// Leave Module UI
 function leaveModule() {
+    const today = getTodayDateLocal();
+
     return `
         ${currentRole === "student" ? `
         <div class="card">
@@ -10,18 +24,29 @@ function leaveModule() {
             <div class="g2">
                 <div>
                     <label>From</label>
-                    <input type="date" id="leaveFrom">
+                    <input
+                        type="date"
+                        id="leaveFrom"
+                        min="${today}"
+                        onchange="updateLeaveToDate()"
+                    >
                 </div>
 
                 <div>
                     <label>To</label>
-                    <input type="date" id="leaveTo">
+                    <input
+                        type="date"
+                        id="leaveTo"
+                        min="${today}"
+                    >
                 </div>
             </div>
 
             <label>Reason</label>
-            <textarea id="leaveReason"
-                placeholder="Enter leave reason"></textarea>
+            <textarea
+                id="leaveReason"
+                placeholder="Enter leave reason"
+            ></textarea>
 
             <button class="btn" onclick="applyLeave()">
                 Apply Leave
@@ -33,6 +58,26 @@ function leaveModule() {
             <div class="card">Loading leave applications...</div>
         </div>
     `;
+}
+
+
+// Update the minimum selectable end date
+function updateLeaveToDate() {
+    const fromInput = document.getElementById("leaveFrom");
+    const toInput = document.getElementById("leaveTo");
+
+    if (!fromInput || !toInput) return;
+
+    const today = getTodayDateLocal();
+    const from = fromInput.value;
+
+    // End date cannot be before today or the start date
+    toInput.min = from && from > today ? from : today;
+
+    // Clear end date if it is now invalid
+    if (toInput.value && toInput.value < toInput.min) {
+        toInput.value = "";
+    }
 }
 
 
@@ -67,13 +112,22 @@ async function applyLeave() {
     const reason =
         document.getElementById("leaveReason").value.trim();
 
+    const today = getTodayDateLocal();
+
     if (!from || !to || !reason) {
         alert("Please fill in both dates and the reason.");
         return;
     }
 
+    // Prevent past dates
+    if (from < today || to < today) {
+        alert("Past dates are not allowed. Please select today or a future date.");
+        return;
+    }
+
+    // End date must not be before start date
     if (to < from) {
-        alert("The end date is before the start date.");
+        alert("The end date cannot be before the start date.");
         return;
     }
 
