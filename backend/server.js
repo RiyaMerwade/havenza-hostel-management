@@ -63,9 +63,14 @@ app.use("/api/rooms", roomsRoutes);
 app.use("/api/notices", noticesRoutes);
 app.use("/api/lost-found", lostFoundRoutes);
 
-// Start server
-const PORT = 5000;
+// Export Express app for Vercel
+module.exports = app;
 
-app.listen(PORT, () => {
-    console.log(`Havenza Backend running at http://localhost:${PORT}`);
-});
+// Start local server only during local development
+if (require.main === module) {
+    const PORT = process.env.PORT || 5000;
+
+    app.listen(PORT, () => {
+        console.log(`Havenza Backend running at http://localhost:${PORT}`);
+    });
+}
