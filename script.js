@@ -12,8 +12,13 @@
 let currentUser = null;
 let currentRole = "";
 
-//const API_BASE_URL = "http://localhost:5000";
-const API_BASE_URL = window.location.hostname === "localhost"
+// Detect local development
+const isLocal = ["localhost", "127.0.0.1"].includes(
+    window.location.hostname
+);
+
+// Local backend for development, Vercel proxy for deployment
+const API_BASE_URL = isLocal
     ? "http://localhost:5000"
     : "";
 
